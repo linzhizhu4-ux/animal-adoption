@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台中市動物認養網站</title><script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:"Microsoft JhengHei",sans-serif}.card{transition:.3s}.card:hover{transform:translateY(-6px) scale(1.02)}@keyframes bounce2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.bounce2{animation:bounce2 1.6s infinite}</style></head>
+<body class="bg-teal-50 text-gray-800">
+<header class="bg-white shadow sticky top-0 z-10"><div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+<a href="#home" class="text-2xl font-bold text-teal-500">🐾 台中毛孩之家</a>
+<nav class="space-x-4 font-bold"><a href="#home" class="hover:text-teal-500">首頁</a><a href="#volunteer" class="hover:text-teal-500">志工招募</a><a href="#process" class="hover:text-teal-500">認養流程</a></nav></div></header>
+<section id="home" class="text-center py-14 px-4 bg-gradient-to-b from-teal-100 to-teal-50">
+<div class="text-6xl bounce2">🐶🐱</div><h1 class="text-4xl md:text-5xl font-bold mt-4">給毛小孩一個家</h1>
+<p class="mt-4 text-lg">這裡有 10 隻小狗和 10 隻小貓，正在等一個愛牠們的家人。</p></section>
+<main class="max-w-6xl mx-auto px-4 pb-16">
+<div class="flex flex-col md:flex-row gap-4 justify-center items-center my-8">
+<div class="space-x-2"><button onclick="filterType('全部')" class="px-5 py-2 rounded-full bg-teal-500 text-white font-bold">全部</button>
+<button onclick="filterType('狗')" class="px-5 py-2 rounded-full bg-white shadow font-bold">狗</button>
+<button onclick="filterType('貓')" class="px-5 py-2 rounded-full bg-white shadow font-bold">貓</button></div>
+<input id="search" oninput="render()" placeholder="搜尋名稱或品種..." class="px-4 py-2 rounded-full border w-72"></div>
+<h2 class="text-3xl font-bold mt-8 mb-4">🐶 狗狗區</h2><div id="dogs" class="grid md:grid-cols-3 gap-6"></div>
+<h2 class="text-3xl font-bold mt-12 mb-4">🐱 貓咪區</h2><div id="cats" class="grid md:grid-cols-3 gap-6"></div>
+<section class="bg-white rounded-3xl shadow p-8 mt-14"><h2 class="text-3xl font-bold mb-4">認養前準備</h2>
+<ul class="list-disc pl-6 space-y-2 text-lg"><li>家人都同意養寵物了嗎？</li><li>住的地方可以養狗或貓嗎？</li><li>每天有時間陪牠、帶牠散步或玩耍嗎？</li><li>有準備飼料、貓砂、牽繩和醫療費用嗎？</li><li>可以陪牠一輩子，不因為搬家或忙碌就棄養嗎？</li></ul></section>
+<section id="volunteer" class="bg-green-100 rounded-3xl shadow p-8 mt-10"><h2 class="text-3xl font-bold mb-4">志工招募</h2>
+<p class="text-lg">喜歡動物嗎？歡迎加入志工，一起幫毛小孩洗澡、散步、拍照和找家。只要有愛心和耐心，就可以來報名！</p></section>
+<section id="process" class="bg-blue-100 rounded-3xl shadow p-8 mt-10"><h2 class="text-3xl font-bold mb-4">認養流程</h2>
+<ol class="list-decimal pl-6 space-y-2 text-lg"><li>在網站上挑選喜歡的毛小孩</li><li>點「我想認養」聯絡我們</li><li>來現場和毛小孩互動</li><li>填寫認養文件</li><li>帶毛小孩回家，開始新生活！</li></ol></section>
+</main>
+<footer class="bg-gray-800 text-white text-center py-8"><h3 class="text-xl font-bold">聯絡資訊</h3>
+<p class="mt-2">電話：04-2345-6789　信箱：adopt@example.com<br>地址：台中市西屯區愛心路 88 號</p></footer>
+<div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-20 p-4">
+<div class="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl"><div class="text-5xl">💌</div>
+<h3 class="text-2xl font-bold mt-3">謝謝你的愛心！</h3><p id="modalText" class="mt-3 text-lg"></p>
+<p class="mt-3">電話：04-2345-6789<br>信箱：adopt@example.com<br>地址：台中市西屯區愛心路 88 號</p>
+<button onclick="document.getElementById('modal').classList.add('hidden')" class="mt-6 px-6 py-2 bg-teal-500 text-white rounded-full font-bold">關閉</button></div></div>
+<script>
+const animals=[{"type": "狗", "img": "https://placedog.net/500/350?id=51", "name": "阿金", "breed": "米克斯", "age": "2歲", "gender": "公", "personality": "活潑親人，喜歡散步", "health": "健康，已結紮、打疫苗"}, {"type": "狗", "img": "https://placedog.net/500/350?id=52", "name": "麻糬", "breed": "柴犬", "age": "1歲", "gender": "母", "personality": "聰明愛笑，有點固執", "health": "健康，已結紮"}, {"type": "狗", "img": "https://placedog.net/500/350?id=53", "name": "來福", "breed": "黃金獵犬", "age": "3歲", "gender": "公", "personality": "溫和穩定，適合家庭", "health": "健康，定期健檢"}, {"type": "狗", "img": "https://placedog.net/500/350?id=54", "name": "可可", "breed": "米克斯", "age": "8個月", "gender": "母", "personality": "膽小但親人，慢慢熟", "health": "健康，已打第一劑疫苗"}, {"type": "狗", "img": "https://placedog.net/500/350?id=55", "name": "圓圓", "breed": "貴賓犬", "age": "4歲", "gender": "母", "personality": "愛撒嬌，不太掉毛", "health": "健康，已結紮"}, {"type": "狗", "img": "https://placedog.net/500/350?id=56", "name": "壯壯", "breed": "拉布拉多", "age": "2歲", "gender": "公", "personality": "精力旺盛，愛玩水", "health": "健康，已結紮"}, {"type": "狗", "img": "https://placedog.net/500/350?id=57", "name": "焦糖狗", "breed": "柯基", "age": "1歲半", "gender": "母", "personality": "短腿愛笑，食量大", "health": "健康，控制體重中"}, {"type": "狗", "img": "https://placedog.net/500/350?id=58", "name": "斑斑", "breed": "虎斑米克斯", "age": "5歲", "gender": "公", "personality": "沉穩顧家，不亂叫", "health": "健康，已結紮"}, {"type": "狗", "img": "https://placedog.net/500/350?id=59", "name": "棉花", "breed": "博美", "age": "3歲", "gender": "母", "personality": "小小一隻，愛被抱", "health": "健康，牙齒已檢查"}, {"type": "狗", "img": "https://placedog.net/500/350?id=60", "name": "小黑", "breed": "米克斯", "age": "6個月", "gender": "公", "personality": "好奇心強，學習快", "health": "健康，已驅蟲"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/MTgyMDg1NQ.jpg", "name": "椪柑", "breed": "橘貓", "age": "2歲", "gender": "公", "personality": "愛吃愛睡，親人", "health": "健康，已結紮"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/MTQ5NTAyMA.jpg", "name": "雪兒", "breed": "白貓", "age": "1歲", "gender": "母", "personality": "安靜優雅，喜歡窗邊", "health": "健康，已打疫苗"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/a6i.jpg", "name": "墨墨", "breed": "黑貓", "age": "3歲", "gender": "公", "personality": "神秘但撒嬌", "health": "健康，已結紮"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/a5d.jpg", "name": "小花", "breed": "三花貓", "age": "8個月", "gender": "母", "personality": "活潑好動，愛玩逗貓棒", "health": "健康，已驅蟲"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/d9f.jpg", "name": "灰灰", "breed": "英國短毛貓", "age": "4歲", "gender": "公", "personality": "圓臉沉穩，不吵鬧", "health": "健康，定期健檢"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/ku.jpg", "name": "奶油", "breed": "奶油貓", "age": "1歲半", "gender": "母", "personality": "溫柔愛蹭人", "health": "健康，已結紮"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/MTg1OTc3Mw.jpg", "name": "阿弟", "breed": "虎斑貓", "age": "2歲", "gender": "公", "personality": "好奇心強，愛探索", "health": "健康，已打疫苗"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/MTg2NzgzOQ.jpg", "name": "黑白", "breed": "賓士貓", "age": "5歲", "gender": "母", "personality": "獨立但會陪睡", "health": "健康，已結紮"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/b76.jpg", "name": "焦糖", "breed": "暹羅貓", "age": "3歲", "gender": "公", "personality": "話多，喜歡跟人互動", "health": "健康，已結紮"}, {"type": "貓", "img": "https://cdn2.thecatapi.com/images/avo.jpg", "name": "葵葵", "breed": "玳瑁貓", "age": "10個月", "gender": "母", "personality": "害羞，熟了很黏人", "health": "健康，已驅蟲"}];let current='全部';
+function filterType(t){current=t;render()}
+function card(a){return `<div class="card bg-white rounded-3xl shadow overflow-hidden">
+<img src="${a.img}" class="w-full h-52 object-cover" alt="${a.name}"><div class="p-5">
+<h3 class="text-2xl font-bold">${a.name} <span class="text-sm text-teal-500">${a.type}</span></h3>
+<p class="mt-2">品種：${a.breed}<br>年齡：${a.age}　性別：${a.gender}<br>個性：${a.personality}<br>健康：${a.health}</p>
+<button onclick="adopt('${a.name}')" class="mt-4 w-full py-2 bg-teal-500 text-white rounded-full font-bold hover:bg-teal-600">我想認養</button></div></div>`}
+function render(){const q=document.getElementById('search').value.trim();
+const list=animals.filter(a=>(current==='全部'||a.type===current)&&(a.name.includes(q)||a.breed.includes(q)));
+document.getElementById('dogs').innerHTML=list.filter(a=>a.type==='狗').map(card).join('')||'<p>沒有符合的狗狗</p>';
+document.getElementById('cats').innerHTML=list.filter(a=>a.type==='貓').map(card).join('')||'<p>沒有符合的貓咪</p>';}
+function adopt(name){document.getElementById('modalText').textContent='您目前正在詢問的是「'+name+'」，歡迎聯絡我們預約互動！';
+document.getElementById('modal').classList.remove('hidden')}
+render();
+</script></body></html>
